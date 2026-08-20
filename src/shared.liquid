@@ -138,7 +138,19 @@
     <tbody>
       {% for item in data limit:limit %}
       <tr>
-        <td><span class="label">{{ item.billing_details.name }}</span></td>
+        <td>
+          <span class="label">
+            {% if item.billing_details.name %}
+              {{ item.billing_details.name }}
+            {% elsif item.billing_details.email %}
+              {{ item.billing_details.email }}
+            {% elsif item.customer and item.customer.name %}
+              {{ item.customer and item.customer.name }}
+            {% elsif item.customer and item.customer.email %}
+              {{ item.customer.email }}
+            {% endif %}
+          </span>
+        </td>
         {% if wide %}
         <td><span class="label" data-value-format="true">${{ item.amount | divided_by: 100 }}</span></td>
         <td>

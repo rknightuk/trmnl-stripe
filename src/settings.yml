@@ -4,7 +4,7 @@ no_screen_padding: 'no'
 dark_mode: 'no'
 static_data: ''
 polling_verb: get
-polling_url: https://api.stripe.com/v1/charges?limit=12
+polling_url: https://api.stripe.com/v1/charges?limit=12&expand[]=data.customer
 polling_headers: authorization=bearer {{ api_key }}
 id: 89809
 custom_fields:
